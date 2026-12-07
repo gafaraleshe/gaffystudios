@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 /*
  * Shared header + footer. Wordmark top-left, lowercase section nav and
  * social icons on the right; a full-screen menu on small screens.
