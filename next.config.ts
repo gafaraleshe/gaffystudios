@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
       { source: "/portfolio", destination: "/", permanent: false },
       { source: "/info", destination: "/contact", permanent: false },
       {
+        source: "/:section(commercial|music-video|narrative|events)",
+        destination: "/",
+        permanent: false,
+      },
+      {
         source: "/shop",
         destination: "https://www.gafaraleshe.com/shop",
         permanent: false,

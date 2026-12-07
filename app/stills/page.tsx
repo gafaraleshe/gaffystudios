@@ -1,21 +1,23 @@
 import type { Metadata } from "next";
-import { Shell } from "@/components/SiteChrome";
-import { SectionTitle } from "@/components/work/WorkGrid";
+import { SimplePage } from "@/components/SiteChrome";
 import { StillsGrid } from "@/components/stills/StillsGrid";
 
 export const metadata: Metadata = {
-  title: "stills — GAFFY STUDIOS",
+  title: "Stills — Gaffy Studios",
   description:
     "Concerts, events, birthdays, football, lifestyle, nightlife and brand photography by Gaffy Studios.",
 };
 
 export default function StillsPage() {
   return (
-    <Shell>
-      <main className="px-4 sm:px-[15px]">
-        <SectionTitle>Stills</SectionTitle>
+    <SimplePage
+      title="Stills"
+      intro="Photography from the studio. Tap a frame to flick through the set."
+      wide
+    >
+      <div className="mt-12">
         <StillsGrid />
-      </main>
-    </Shell>
+      </div>
+    </SimplePage>
   );
 }

@@ -4,7 +4,6 @@
  * then each link on its own row.
  */
 
-import { ArrowUpRight } from "lucide-react";
 import {
   InstagramIcon,
   TwitterIcon,
@@ -26,9 +25,7 @@ import {
   MailIcon,
   AcademicIcon,
 } from "@/components/LinkIcons";
-import { Shell } from "@/components/SiteChrome";
-
-const PROFILE_IMG = "/assets/gafar-profile.jpg";
+import { Row, Rows, SimplePage } from "@/components/SiteChrome";
 
 const socials = [
   {
@@ -107,8 +104,8 @@ const features = [
     Icon: GlobeIcon,
   },
   {
-    label: "Selected Work",
-    description: "Commercials, music videos, narrative & events",
+    label: "Films",
+    description: "Coming soon",
     href: "/",
     Icon: FilmIcon,
   },
@@ -188,69 +185,35 @@ const features = [
 
 export default function Links() {
   return (
-    <Shell>
-      <main className="mx-auto max-w-xl px-4">
-        <div className="mt-4 text-center md:mt-12">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={PROFILE_IMG}
-            alt="Gafar Aleshe, founder of Gaffy Studios"
-            className="mx-auto h-20 w-20 rounded-full object-cover grayscale"
+    <SimplePage title="Links" intro="Every Gaffy Studios link, in one place.">
+      <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
+        {socials.map(s => {
+          const Icon = s.Icon;
+          return (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noreferrer"
+              title={`${s.label} — ${s.handle}`}
+              aria-label={s.label}
+              className="text-white/70 transition-colors hover:text-white [&_svg]:h-[18px] [&_svg]:w-[18px]"
+            >
+              <Icon />
+            </a>
+          );
+        })}
+      </div>
+      <Rows>
+        {features.map(f => (
+          <Row
+            key={f.label}
+            label={f.label}
+            detail={f.description}
+            href={f.href}
           />
-          <p className="mt-4 text-[13.7px] uppercase text-white">Links</p>
-          <p className="mt-1 text-[12px] text-white/60">
-            Gaffy Studios, founded by Gafar Aleshe
-          </p>
-        </div>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-3">
-          {socials.map(s => {
-            const Icon = s.Icon;
-            return (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noreferrer"
-                title={`${s.label} — ${s.handle}`}
-                aria-label={s.label}
-                className="text-white/80 transition-colors hover:text-white [&_svg]:h-[18px] [&_svg]:w-[18px]"
-              >
-                <Icon />
-              </a>
-            );
-          })}
-        </div>
-
-        <ul className="mt-10 border-t border-white/15">
-          {features.map(f => {
-            const isExternal =
-              f.href.startsWith("http") || f.href.startsWith("mailto");
-            return (
-              <li key={f.label} className="border-b border-white/15">
-                <a
-                  href={f.href}
-                  target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noreferrer" : undefined}
-                  className="group flex items-center justify-between gap-4 py-4"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[14px] font-medium uppercase tracking-[0.02em] text-white">
-                      {f.label}
-                    </span>
-                    {f.description && (
-                      <span className="block truncate text-[12px] text-white/50">
-                        {f.description}
-                      </span>
-                    )}
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-white/50 transition-colors group-hover:text-white" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </main>
-    </Shell>
+        ))}
+      </Rows>
+    </SimplePage>
   );
 }

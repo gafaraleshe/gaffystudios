@@ -32,7 +32,7 @@ export function StillsGrid({
 
   return (
     <>
-      <div className="space-y-20">
+      <div className="space-y-14">
         {categories.map(category => {
           const frames = category.posts.flatMap(post =>
             framesOf(post)
@@ -44,7 +44,7 @@ export function StillsGrid({
             <section key={category.slug} aria-labelledby={`s-${category.slug}`}>
               <h2
                 id={`s-${category.slug}`}
-                className="mb-6 text-center text-[13.7px] font-normal uppercase text-white"
+                className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60"
               >
                 {category.title}
               </h2>
