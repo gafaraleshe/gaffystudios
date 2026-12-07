@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      { source: "/portfolio", destination: "/", permanent: false },
+      { source: "/info", destination: "/contact", permanent: false },
+      {
+        source: "/shop",
+        destination: "https://www.gafaraleshe.com/shop",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

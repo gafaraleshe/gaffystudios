@@ -1,11 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, DM_Serif_Display, Geist_Mono, Inter } from "next/font/google";
+import {
+  Archivo,
+  DM_Serif_Display,
+  Geist_Mono,
+  Inter,
+  Inter_Tight,
+} from "next/font/google";
 import { MotionProvider } from "@/components/motion";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Wordmark and headings: a tight neo-grotesk, in the Helvetica tradition.
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
@@ -31,14 +45,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gaffy Studios — Creative Studio",
+  title: "GAFFY STUDIOS",
   description:
-    "Gaffy Studios Ltd — the creative studio behind SHOTBYGAFAR and Gafar Aleshe. Video production, photography, web development, and digital products. Based in Portsmouth, UK.",
+    "Gaffy Studios Ltd — film and photography by Gafar Aleshe. Commercials, music videos, events and stills. Based in Portsmouth, UK.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "Gaffy Studios — Creative Studio",
+    title: "GAFFY STUDIOS",
     description:
-      "The creative studio behind SHOTBYGAFAR and Gafar Aleshe. Video production, photography, web development, and digital products.",
+      "Film and photography by Gafar Aleshe. Commercials, music videos, events and stills.",
   },
 };
 
@@ -56,7 +70,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${archivo.variable} ${dmSerif.variable} ${geistMono.variable}`}
+        className={`${inter.variable} ${interTight.variable} ${archivo.variable} ${dmSerif.variable} ${geistMono.variable}`}
       >
         <MotionProvider>{children}</MotionProvider>
       </body>

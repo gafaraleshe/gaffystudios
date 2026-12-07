@@ -10,14 +10,17 @@ Same index-card / graph-paper design language as
 
 ## Pages
 
-| Route        | Purpose                                              |
-| ------------ | ---------------------------------------------------- |
-| `/`          | Studio home — brands, services, products, contact    |
-| `/portfolio` | Video production work (weddings, brand, events)      |
-| `/shop`      | LUTs & Lightroom presets (digital downloads)         |
-| `/links`     | Every link — brands, socials, products, referrals    |
-| `/faq`       | Bookings, payments, delivery, download policies      |
-| `/terms`     | Terms & conditions (Gaffy Studios Ltd)               |
+| Route          | Purpose                                                   |
+| -------------- | --------------------------------------------------------- |
+| `/`            | Selected work (films from `lib/work.ts`; stills until then) |
+| `/commercial`, `/music-video`, `/narrative`, `/events` | Work by section |
+| `/work/[slug]` | A film: YouTube embed + credits                           |
+| `/stills`      | Photography sets, with a fullscreen viewer               |
+| `/contact`     | Info / contact — founder, details, services, brands      |
+| `/links`       | Every link                                                |
+| `/faq`, `/terms` | Policies                                                |
+
+Add a film by appending to `work` in `lib/work.ts` with its YouTube link.
 
 ## Tech Stack
 
