@@ -10,15 +10,17 @@ Same index-card / graph-paper design language as
 
 ## Pages
 
-| Route          | Purpose                                                   |
-| -------------- | --------------------------------------------------------- |
-| `/`            | Selected work (films from `lib/work.ts`; stills until then) |
-| `/commercial`, `/music-video`, `/narrative`, `/events` | Work by section |
-| `/work/[slug]` | A film: YouTube embed + credits                           |
-| `/stills`      | Photography sets, with a fullscreen viewer               |
-| `/contact`     | Info / contact — founder, details, services, brands      |
-| `/links`       | Every link                                                |
-| `/faq`, `/terms` | Policies                                                |
+Same plain look as gafaraleshe.com: the GS monogram, a display title, and
+mono rows.
+
+| Route          | Purpose                                     |
+| -------------- | ------------------------------------------- |
+| `/`            | Films (from `lib/work.ts`), stills, contact |
+| `/work/[slug]` | A film: YouTube embed + credits             |
+| `/stills`      | Photography sets, with a fullscreen viewer  |
+| `/contact`     | Founder, email, WhatsApp, socials, brands   |
+| `/links`       | Every link                                  |
+| `/faq`, `/terms` | Policies                                  |
 
 Add a film by appending to `work` in `lib/work.ts` with its YouTube link.
 
@@ -28,7 +30,6 @@ Add a film by appending to `work` in `lib/work.ts` with its YouTube link.
 | ---------- | ----------------------- |
 | Framework  | Next.js 16 (App Router) |
 | Styling    | Tailwind CSS v4         |
-| Animation  | Framer Motion           |
 | Icons      | lucide-react + inline SVG |
 | Deployment | Vercel                  |
 

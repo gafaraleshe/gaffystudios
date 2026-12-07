@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/motion";
-import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
+import { SimplePage } from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions — Gaffy Studios",
   description:
     "Terms and conditions for Gaffy Studios Ltd — photography and videography services, and digital product sales.",
 };
-
-const DOTTED = {
-  backgroundImage: "radial-gradient(rgba(0,0,0,0.07) 1px, transparent 1px)",
-  backgroundSize: "16px 16px",
-} as const;
 
 const sections = [
   {
@@ -82,61 +76,29 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-
-      <main className="mx-auto max-w-2xl px-4 pb-14">
-        {/* Intro card */}
-        <Reveal y={24}>
-        <section
-          className="relative rounded-md border border-neutral-900/10 bg-[#f4f3ec] px-6 py-8 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.55)] sm:px-10 sm:py-10"
-          style={DOTTED}
-        >
-          <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-neutral-500">
-            Legal:
-          </p>
-          <h1 className="mt-1 font-display text-4xl font-extrabold uppercase leading-[0.95] tracking-tight text-neutral-900 sm:text-5xl">
-            Terms &amp;
-            <br />
-            Conditions
-          </h1>
-          <p className="mt-4 max-w-md font-mono text-[13px] leading-relaxed text-neutral-700">
-            Gaffy Studios Ltd — services and shop. Last updated{" "}
-            {new Date().getFullYear()}.
-          </p>
-        </section>
-        </Reveal>
-
-        {/* Sections */}
-        <Reveal>
-        <section
-          className="mt-4 rounded-md border border-neutral-900/10 bg-[#f4f3ec] px-6 py-7 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.45)] sm:px-8 sm:py-9"
-          style={DOTTED}
-        >
-          <div className="space-y-7">
-            {sections.map((s, i) => (
-              <Reveal key={s.title} delay={Math.min(i * 0.05, 0.25)}>
-                <h2 className="font-display text-lg font-bold uppercase tracking-tight text-neutral-900">
-                  {s.title}
-                </h2>
-                <ul className="mt-2 space-y-1.5">
-                  {s.body.map((line, i) => (
-                    <li
-                      key={i}
-                      className="relative pl-4 font-mono text-[12px] leading-relaxed text-neutral-600 before:absolute before:left-0 before:text-neutral-400 before:content-['·']"
-                    >
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-        </Reveal>
-
-        <SiteFooter />
-      </main>
-    </div>
+    <SimplePage
+      title="Terms"
+      intro={`Gaffy Studios Ltd — services and downloads. Last updated ${new Date().getFullYear()}.`}
+    >
+      <div className="mt-8 space-y-7 border-t border-white/10 pt-7">
+        {sections.map(s => (
+          <section key={s.title}>
+            <h2 className="font-mono text-[13px] font-semibold uppercase tracking-wide text-white">
+              {s.title}
+            </h2>
+            <ul className="mt-2 space-y-1.5">
+              {s.body.map((line, i) => (
+                <li
+                  key={i}
+                  className="font-mono text-[12px] leading-relaxed text-white/60"
+                >
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </SimplePage>
   );
 }

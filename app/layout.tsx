@@ -1,25 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Archivo,
-  DM_Serif_Display,
-  Geist_Mono,
-  Inter,
-  Inter_Tight,
-} from "next/font/google";
-import { MotionProvider } from "@/components/motion";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+// Same faces as gafaraleshe.com: Geist + Geist Mono, Archivo for titles.
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
   display: "swap",
 });
 
-// Wordmark and headings: a tight neo-grotesk, in the Helvetica tradition.
-const interTight = Inter_Tight({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter-tight",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -30,29 +22,14 @@ const archivo = Archivo({
   display: "swap",
 });
 
-const dmSerif = DM_Serif_Display({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-dm-serif",
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "GAFFY STUDIOS",
+  title: "Gaffy Studios",
   description:
-    "Gaffy Studios Ltd — film and photography by Gafar Aleshe. Commercials, music videos, events and stills. Based in Portsmouth, UK.",
+    "Gaffy Studios Ltd — film and photography by Gafar Aleshe. Based in Portsmouth, UK.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: "GAFFY STUDIOS",
-    description:
-      "Film and photography by Gafar Aleshe. Commercials, music videos, events and stills.",
+    title: "Gaffy Studios",
+    description: "Film and photography by Gafar Aleshe. Portsmouth, UK.",
   },
 };
 
@@ -70,9 +47,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${interTight.variable} ${archivo.variable} ${dmSerif.variable} ${geistMono.variable}`}
+        className={`${geist.variable} ${geistMono.variable} ${archivo.variable}`}
       >
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

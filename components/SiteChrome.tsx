@@ -1,164 +1,153 @@
-"use client";
-
 /*
- * Shared header + footer. Wordmark top-left, lowercase section nav and
- * social icons on the right; a full-screen menu on small screens.
+ * The plain page every route uses, matching gafaraleshe.com: the GS
+ * monogram and a short mono nav on the grid, a big display title, one line
+ * under it, then the page's rows. Row/Rows are the list style.
  */
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
-import { InstagramIcon, YouTubeIcon } from "@/components/LinkIcons";
-import { INSTAGRAM_URL, YOUTUBE_URL, sections } from "@/lib/work";
 
-const NAV = [
-  ...sections.map(s => ({ href: `/${s.slug}`, label: s.label })),
-  { href: "/stills", label: "stills" },
-  { href: "/contact", label: "info / contact" },
-];
+const ITEM =
+  "rounded-full px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white/70 transition-colors hover:text-white";
 
-function Socials() {
+export function SiteNav({ className = "max-w-2xl" }: { className?: string }) {
   return (
-    <div className="flex items-center gap-4">
-      <a
-        href={INSTAGRAM_URL}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Instagram"
-        className="text-white transition-opacity hover:opacity-60 [&_svg]:h-[17px] [&_svg]:w-[17px]"
-      >
-        <InstagramIcon />
-      </a>
-      <a
-        href={YOUTUBE_URL}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="YouTube"
-        className="text-white transition-opacity hover:opacity-60 [&_svg]:h-[19px] [&_svg]:w-[19px]"
-      >
-        <YouTubeIcon />
-      </a>
-    </div>
-  );
-}
-
-export function SiteHeader() {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
-  return (
-    <header className="flex items-center justify-between px-4 py-8 sm:px-[15px] md:py-11">
+    <nav
+      aria-label="Site"
+      className={`mx-auto mb-5 flex items-center justify-between px-1 sm:mb-8 ${className}`}
+    >
       <Link
         href="/"
-        className="font-wordmark text-[24px] font-medium uppercase leading-none tracking-[0.01em] text-white sm:text-[29px]"
+        className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-white"
       >
-        Gaffy Studios
+        GS
       </Link>
-
-      <div className="hidden items-center gap-[19px] lg:flex">
-        <nav className="flex items-center gap-[19px]">
-          {NAV.map(n => {
-            const active = pathname === n.href;
-            return (
-              <a
-                key={n.href}
-                href={n.href}
-                aria-current={active ? "page" : undefined}
-                className={`border-b pb-0.5 text-[13.7px] text-white transition-colors ${
-                  active
-                    ? "border-white"
-                    : "border-transparent hover:border-white/60"
-                }`}
-              >
-                {n.label}
-              </a>
-            );
-          })}
-        </nav>
-        <Socials />
-      </div>
-
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open menu"
-        aria-expanded={open}
-        className="flex h-10 w-10 flex-col items-end justify-center gap-[6px] lg:hidden"
-      >
-        <i className="block h-px w-7 bg-white" />
-        <i className="block h-px w-7 bg-white" />
-      </button>
-
-      {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-          className="fixed inset-0 z-50 flex flex-col bg-black lg:hidden"
+      <div className="flex items-center gap-1">
+        <Link href="/stills" className={ITEM}>
+          Stills
+        </Link>
+        <Link href="/contact" className={ITEM}>
+          Contact
+        </Link>
+        <Link
+          href="/links"
+          className="rounded-full border border-white/25 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-white transition-colors hover:bg-white/10"
         >
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label="Close menu"
-            className="absolute right-4 top-7 h-10 w-10 text-3xl font-light leading-none text-white"
-          >
-            ×
-          </button>
-          <nav className="m-auto flex flex-col items-center gap-6">
-            {NAV.map(n => (
-              <a
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="text-[22px] text-white"
-              >
-                {n.label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex justify-center pb-12">
-            <Socials />
-          </div>
-        </div>
-      )}
-    </header>
+          Links ↗
+        </Link>
+      </div>
+    </nav>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ className = "max-w-2xl" }: { className?: string }) {
   return (
-    <footer className="mt-24 flex flex-col items-center gap-5 px-4 pb-12 text-center">
-      <Socials />
-      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11px] text-white/50">
-        <span>© {new Date().getFullYear()} Gaffy Studios Ltd</span>
-        <Link href="/links" className="transition-colors hover:text-white">
-          links
-        </Link>
+    <footer
+      className={`mx-auto mt-16 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 ${className}`}
+    >
+      <span>© {new Date().getFullYear()} Gaffy Studios Ltd</span>
+      <span className="flex gap-4">
         <Link href="/faq" className="transition-colors hover:text-white">
-          faq
+          FAQ
         </Link>
         <Link href="/terms" className="transition-colors hover:text-white">
-          terms
+          Terms
         </Link>
-      </div>
+      </span>
     </footer>
   );
 }
 
-/** Header + footer around a page's content. */
-export function Shell({ children }: { children: React.ReactNode }) {
+export function SimplePage({
+  title,
+  intro,
+  wide = false,
+  children,
+}: {
+  title: string;
+  intro?: React.ReactNode;
+  /** Widen the content (not the nav) for image grids. */
+  wide?: boolean;
+  children?: React.ReactNode;
+}) {
   return (
-    <div className="min-h-screen">
-      <SiteHeader />
-      {children}
+    <div className="min-h-screen px-4 py-5 sm:px-8 sm:py-8">
+      <SiteNav />
+      <main
+        className={`mx-auto px-1 pb-6 pt-6 ${wide ? "max-w-6xl" : "max-w-2xl"}`}
+      >
+        <div className={wide ? "mx-auto max-w-2xl px-1" : ""}>
+          <h1 className="font-display text-4xl font-extrabold uppercase tracking-tight text-white sm:text-5xl">
+            {title}
+          </h1>
+          {intro && (
+            <p className="mt-3 max-w-md font-mono text-[13px] leading-relaxed text-white/60">
+              {intro}
+            </p>
+          )}
+        </div>
+        {children}
+      </main>
       <SiteFooter />
     </div>
+  );
+}
+
+export function Rows({ children }: { children: React.ReactNode }) {
+  return (
+    <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+      {children}
+    </ul>
+  );
+}
+
+export function Row({
+  label,
+  detail,
+  href,
+  aside,
+}: {
+  label: string;
+  detail?: string;
+  href?: string;
+  aside?: React.ReactNode;
+}) {
+  const external = /^(https?:|mailto:|tel:)/.test(href ?? "");
+  const body = (
+    <>
+      <div className="min-w-0">
+        <p className="font-mono text-[13px] font-semibold uppercase tracking-wide text-white">
+          {label}
+        </p>
+        {detail && (
+          <p className="truncate font-mono text-[11px] text-white/50">
+            {detail}
+          </p>
+        )}
+      </div>
+      {aside ??
+        (href && (
+          <span className="font-mono text-[11px] text-white/40 transition-colors group-hover:text-white">
+            ↗
+          </span>
+        ))}
+    </>
+  );
+  return (
+    <li>
+      {href ? (
+        <a
+          href={href}
+          target={external && !href.startsWith("mailto") ? "_blank" : undefined}
+          rel={external ? "noreferrer" : undefined}
+          className="group flex items-center justify-between gap-4 py-4"
+        >
+          {body}
+        </a>
+      ) : (
+        <div className="flex items-center justify-between gap-4 py-4">
+          {body}
+        </div>
+      )}
+    </li>
   );
 }
