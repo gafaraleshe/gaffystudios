@@ -82,10 +82,10 @@ const sections = [
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen px-4 py-6 sm:px-8 sm:py-8">
+    <div className="min-h-screen">
       <SiteHeader />
 
-      <main className="mx-auto max-w-2xl pb-14">
+      <main className="mx-auto max-w-2xl px-4 pb-14">
         {/* Intro card */}
         <Reveal y={24}>
         <section

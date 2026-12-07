@@ -35,16 +35,12 @@ const faqs = [
     a: "Gaffy Studios retains the intellectual property in all photography and video content. You receive a personal-use licence for your deliverables. We may feature work in our portfolio and on social media unless you ask us not to in writing before the session.",
   },
   {
-    q: "How are digital products (LUTs & presets) delivered?",
+    q: "How are digital products (wallpaper packs) delivered?",
     a: "Automatically — a download link is emailed within 24 hours of purchase (usually instantly). Links stay valid for 365 days from purchase.",
   },
   {
-    q: "Can I get a refund on LUTs or presets?",
+    q: "Can I get a refund on a digital download?",
     a: "All sales on digital products are final once download access is granted, and you waive any cooling-off period for digital content. Exceptions: duplicate charges and permanently broken download links — contact us within 7 days and we'll put it right.",
-  },
-  {
-    q: "Do the presets work with my software?",
-    a: "LUTs ship as .cube files for Premiere Pro, DaVinci Resolve, and Final Cut. Presets ship as .dng (Lightroom Mobile) and .xmp (Lightroom desktop). Results vary with your footage and settings — that's part of the craft — and we can't guarantee compatibility with every software version.",
   },
   {
     q: "Do you travel for shoots?",
@@ -58,10 +54,10 @@ const faqs = [
 
 export default function FaqPage() {
   return (
-    <div className="min-h-screen px-4 py-6 sm:px-8 sm:py-8">
+    <div className="min-h-screen">
       <SiteHeader />
 
-      <main className="mx-auto max-w-2xl pb-14">
+      <main className="mx-auto max-w-2xl px-4 pb-14">
         {/* Intro card */}
         <Reveal y={24}>
         <section
