@@ -69,7 +69,7 @@ const sections = [
   {
     title: "9. Contact",
     body: [
-      "Questions about these terms: contact@shotbygafar.com or +44 788 265 5541.",
+      "Questions about these terms: contact@shotbygafar.com.",
     ],
   },
 ];

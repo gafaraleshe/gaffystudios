@@ -97,7 +97,7 @@ export const portfolio: PortfolioCategory[] = [
       {
         code: "DZF6OdRDhZp",
         title: "Off-season",
-        context: "@trainer_tana · Goals Portsmouth",
+        context: "@trainer_tana · Goals",
         credit: "@trainer_tana",
       },
     ],
@@ -110,12 +110,12 @@ export const portfolio: PortfolioCategory[] = [
       {
         code: "DGytwyPgGXJ",
         title: "Kai being Kai",
-        context: "@lifechangertrims · Portsmouth",
+        context: "@lifechangertrims",
       },
       {
         code: "DHAcOyxojhL",
         title: "Diamond sharp",
-        context: "ft. @harrysalami · Portsmouth",
+        context: "ft. @harrysalami",
       },
       {
         code: "DHpozDLotIp",
@@ -152,7 +152,7 @@ export const portfolio: PortfolioCategory[] = [
       {
         code: "DAzALV0AN7f",
         title: "Kay.Nyne × Modche",
-        context: "@modche.ng · Portsmouth",
+        context: "@modche.ng",
       },
     ],
   },

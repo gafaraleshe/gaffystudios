@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "How do I book a shoot?",
-    a: "Email contact@shotbygafar.com or message us on WhatsApp (+44 788 265 5541) or Instagram (@gaffystudios) with your date, location, and what you have in mind. A non-refundable deposit secures your date; the remaining balance is due on or before the shoot date unless we agree otherwise in writing.",
+    a: "Email contact@shotbygafar.com or message us on Instagram (@gaffystudios) with your date, location, and what you have in mind. A non-refundable deposit secures your date; the remaining balance is due on or before the shoot date unless we agree otherwise in writing.",
   },
   {
     q: "What happens if I need to cancel or reschedule?",
@@ -38,7 +38,7 @@ const faqs = [
   },
   {
     q: "Do you travel for shoots?",
-    a: "We're based in Portsmouth, UK and shoot across the UK. Travel outside the local area may carry a fee — tell us your location when you enquire and we'll include it in your quote.",
+    a: "We're UK-based and shoot across the UK. Travel outside the local area may carry a fee — tell us your location when you enquire and we'll include it in your quote.",
   },
   {
     q: "What's the difference between Gaffy Studios, SHOTBYGAFAR, and Gafar Aleshe?",
