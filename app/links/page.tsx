@@ -164,18 +164,6 @@ const features = [
     Icon: AcademicIcon,
   },
   {
-    label: "FAQ",
-    description: "Bookings, delivery, downloads & policies",
-    href: "/faq",
-    Icon: GlobeIcon,
-  },
-  {
-    label: "Terms & Conditions",
-    description: "Gaffy Studios Ltd — service & shop terms",
-    href: "/terms",
-    Icon: GlobeIcon,
-  },
-  {
     label: "Email Us",
     description: "contact@shotbygafar.com",
     href: "mailto:contact@shotbygafar.com",

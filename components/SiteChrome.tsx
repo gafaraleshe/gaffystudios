@@ -45,14 +45,6 @@ export function SiteFooter({ className = "max-w-2xl" }: { className?: string }) 
       className={`mx-auto mt-16 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[10px] uppercase tracking-[0.2em] text-white/50 ${className}`}
     >
       <span>© {new Date().getFullYear()} Gaffy Studios Ltd</span>
-      <span className="flex gap-4">
-        <Link href="/faq" className="transition-colors hover:text-white">
-          FAQ
-        </Link>
-        <Link href="/terms" className="transition-colors hover:text-white">
-          Terms
-        </Link>
-      </span>
     </footer>
   );
 }
