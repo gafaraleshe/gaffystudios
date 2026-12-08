@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <SimplePage
       title="Gaffy Studios"
-      intro="Film and photography studio, founded by Gafar Aleshe. Portsmouth, UK."
+      intro="Film and photography studio, founded by Gafar Aleshe. UK."
     >
       <Rows>
         {work.length ? (

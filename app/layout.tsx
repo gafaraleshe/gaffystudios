@@ -25,11 +25,11 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Gaffy Studios",
   description:
-    "Gaffy Studios Ltd — film and photography by Gafar Aleshe. Based in Portsmouth, UK.",
+    "Gaffy Studios Ltd — film and photography by Gafar Aleshe. Based in the UK.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Gaffy Studios",
-    description: "Film and photography by Gafar Aleshe. Portsmouth, UK.",
+    description: "Film and photography by Gafar Aleshe. UK.",
   },
 };
 

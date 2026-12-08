@@ -18,7 +18,7 @@ mono rows.
 | `/`            | Films (from `lib/work.ts`), stills, contact |
 | `/work/[slug]` | A film: YouTube embed + credits             |
 | `/stills`      | Photography sets, with a fullscreen viewer  |
-| `/contact`     | Founder, email, WhatsApp, socials, brands   |
+| `/contact`     | Founder, email, socials, brands             |
 | `/links`       | Every link                                  |
 | `/faq`, `/terms` | Policies                                  |
 
