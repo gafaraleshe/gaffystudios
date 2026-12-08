@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         permanent: false,
       },
       {
+        source: "/:page(faq|terms)",
+        destination: "https://www.shotbygafar.com/:page",
+        permanent: true,
+      },
+      {
         source: "/shop",
         destination: "https://www.gafaraleshe.com/shop",
         permanent: false,
