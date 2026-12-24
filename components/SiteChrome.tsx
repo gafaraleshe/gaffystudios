@@ -111,7 +111,7 @@ export function Row({
           {label}
         </p>
         {detail && (
-          <p className="truncate font-mono text-[11px] text-white/50">
+          <p className="mt-0.5 font-mono text-[12px] leading-snug text-white/60">
             {detail}
           </p>
         )}

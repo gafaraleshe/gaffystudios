@@ -25,6 +25,7 @@ import {
   MailIcon,
   AcademicIcon,
 } from "@/components/LinkIcons";
+import { software } from "@/lib/software";
 import { Row, Rows, SimplePage } from "@/components/SiteChrome";
 
 const socials = [
@@ -121,12 +122,12 @@ const features = [
     href: "https://www.gafaraleshe.com/shop",
     Icon: PaletteIcon,
   },
-  {
-    label: "HermiteFlow",
-    description: "CRM and invoicing for creative businesses",
-    href: "https://flow.hermitelabs.com",
+  ...software.map(s => ({
+    label: s.label,
+    description: s.price ? `${s.detail}. ${s.price}` : s.detail,
+    href: s.href,
     Icon: CodeIcon,
-  },
+  })),
   {
     label: "LinkVault",
     description: "All your affiliate links, one storefront — earn worldwide",
