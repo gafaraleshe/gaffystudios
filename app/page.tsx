@@ -1,11 +1,12 @@
 import { Row, Rows, SimplePage } from "@/components/SiteChrome";
+import { software } from "@/lib/software";
 import { work } from "@/lib/work";
 
 export default function Home() {
   return (
     <SimplePage
       title="Gaffy Studios"
-      intro="Film and photography studio, founded by Gafar Aleshe. UK."
+      intro="Film, photography and software, founded by Gafar Aleshe. UK."
     >
       <Rows>
         {work.length ? (
@@ -34,6 +35,26 @@ export default function Home() {
           href="/stills"
         />
         <Row label="Contact" detail="Bookings and enquiries" href="/contact" />
+      </Rows>
+      <h2 className="mt-14 font-display text-2xl font-extrabold uppercase tracking-tight text-white">
+        Software
+      </h2>
+      <Rows>
+        {software.map(s => (
+          <Row
+            key={s.label}
+            label={s.label}
+            detail={s.detail}
+            href={s.href}
+            aside={
+              s.price && (
+                <span className="shrink-0 font-mono text-[12px] text-white/80">
+                  {s.price}
+                </span>
+              )
+            }
+          />
+        ))}
       </Rows>
     </SimplePage>
   );

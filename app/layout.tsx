@@ -25,18 +25,17 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Gaffy Studios",
   description:
-    "Gaffy Studios Ltd — film and photography by Gafar Aleshe. Based in the UK.",
+    "Gaffy Studios Ltd: film, photography and software by Gafar Aleshe. Based in the UK.",
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Gaffy Studios",
-    description: "Film and photography by Gafar Aleshe. UK.",
+    description: "Film, photography and software by Gafar Aleshe. UK.",
   },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export default function RootLayout({

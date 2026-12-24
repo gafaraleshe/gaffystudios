@@ -2,8 +2,8 @@
 
 > The main business site for **Gaffy Studios Ltd** — the parent studio
 > behind **SHOTBYGAFAR** (photography · videography · cinematography)
-> and the **Gafar Aleshe** personal brand, plus tech products like
-> InvoiceFlow and LinkVault.
+> the **Gafar Aleshe** personal brand, and the **Hermite Labs** software
+> (HermiteCut and HermiteFlow).
 
 Same index-card / graph-paper design language as
 [gafaraleshe.com](https://www.gafaraleshe.com), on a black canvas.
@@ -15,10 +15,10 @@ mono rows.
 
 | Route          | Purpose                                     |
 | -------------- | ------------------------------------------- |
-| `/`            | Films (from `lib/work.ts`), stills, contact |
+| `/`            | Films, stills, contact and software         |
 | `/work/[slug]` | A film: YouTube embed + credits             |
 | `/stills`      | Photography sets, with a fullscreen viewer  |
-| `/contact`     | Founder, email, socials, brands             |
+| `/contact`     | Contact form, email, socials, brands        |
 | `/links`       | Every link                                  |
 | `/faq`, `/terms` | Policies                                  |
 
@@ -44,11 +44,15 @@ Then open [http://localhost:3000](http://localhost:3000).
 
 ## Editing content
 
-- **Shop products** — edit the `products` array in `app/shop/page.tsx`
-  and paste each product's checkout link into `checkoutUrl`.
-- **Portfolio** — edit the `works` array in `app/portfolio/page.tsx`
-  and point `videoUrl` at each project's video.
-- **Links** — edit `socials` and `features` in `app/links/page.tsx`.
+- **Films**: append to `work` in `lib/work.ts`.
+- **Software and prices**: `lib/software.ts`.
+- **Links**: edit `socials` and `features` in `app/links/page.tsx`.
+
+## Contact form
+
+The form posts to HermiteFlow (`https://flow.hermitelabs.com/api/contact`),
+which emails it to the studio. Set `NEXT_PUBLIC_CONTACT_API` to test against
+another server.
 
 ## Contact
 
